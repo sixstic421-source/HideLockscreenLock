@@ -28,7 +28,6 @@
 | :---: | :---: |
 | <img src="screenshot/before.jpg" width="240"/> | <img src="screenshot/after.jpg" width="240"/> |
 
-*(Optional: upload `before.jpg` and `after.jpg` into a `screenshot/` folder in this repository to display side-by-side comparison screenshots.)*
 
 ---
 
