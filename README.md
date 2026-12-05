@@ -4,7 +4,7 @@
 
 **A lightweight Xposed module that cleanly hides the bottom padlock / device-entry icon on the lockscreen without breaking notification layout.**
 
-`Android 13 – 16` • `LSPosed / Vector API` • `LineageOS 20 / 24` • `Status: Passing`
+`Android 12 – 17` • `LSPosed / Vector API` • `LineageOS 19 / 24` • `Status: Passing`
 
 </div>
 
