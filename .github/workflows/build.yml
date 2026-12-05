@@ -78,17 +78,7 @@ jobs:
           </resources>
           EOF
 
-          cat << 'EOF' > app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://android.com">
-              <application android:label="Hide Lockscreen Lock">
-                  <meta-data android:name="xposedmodule" android:value="true" />
-                  <meta-data android:name="xposeddescription" android:value="Hides the bottom lock icon on lockscreen" />
-                  <meta-data android:name="xposedminversion" android:value="93" />
-                  <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
-              </application>
-          </manifest>
-          EOF
+          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgPGFwcGxpY2F0aW9uIGFuZHJvaWQ6bGFiZWw9IkhpZGUgTG9ja3NjcmVlbiBMb2NrIj4KICAgIDxtZXRhLWRhdGEgYW5kcm9pZDpuYW1lPSJ4cG9zZWRtb2R1bGUiIGFuZHJvaWQ6dmFsdWU9InRydWUiIC8+CiAgICA8bWV0YS1kYXRhIGFuZHJvaWQ6bmFtZT0ieHBvc2VkZGVzY3JpcHRpb24iIGFuZHJvaWQ6dmFsdWU9IkhpZGVzIHRoZSBib3R0b20gbG9jayBpY29uIG9uIGxvY2tzY3JlZW4iIC8+CiAgICA8bWV0YS1kYXRhIGFuZHJvaWQ6bmFtZT0ieHBvc2VkbWludmVyc2lvbiIgYW5kcm9pZDp2YWx1ZT0iOTMiIC8+CiAgICA8bWV0YS1kYXRhIGFuZHJvaWQ6bmFtZT0ieHBvc2Vkc2NvcGUiIGFuZHJvaWQ6cmVzb3VyY2U9IkBhcnJheS94cG9zZWRfc2NvcGUiIC8+CiAgPC9hcHBsaWNhdGlvbj4KPC9tYW5pZmVzdD4K" | base64 -d > app/src/main/AndroidManifest.xml
 
       - name: Setup Xposed Stubs
         run: |
@@ -144,4 +134,3 @@ jobs:
         with:
           name: HideLockscreenLock-Module
           path: app/build/outputs/apk/debug/*.apk
-
