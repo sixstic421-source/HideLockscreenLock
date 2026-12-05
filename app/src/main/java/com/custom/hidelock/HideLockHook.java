@@ -67,14 +67,14 @@ public class HideLockHook implements IXposedHookLoadPackage {
             }
         }
 
-        // 3. Блокируем повторное включение видимости у помеченного замка
+        // 3. Не даём системе снова сделать замок VISIBLE, но сохраняем INVISIBLE, чтобы не ломать разметку уведомлений
         XposedBridge.hookAllMethods(View.class, "setVisibility", new XC_MethodHook() {
             @Override
             protected void beforeHookedMethod(MethodHookParam param) {
                 if (param.thisObject instanceof View) {
                     View v = (View) param.thisObject;
-                    if ("ios8_hidden_lock".equals(v.getTag())) {
-                        param.args[0] = View.GONE;
+                    if ("ios8_hidden_lock".equals(v.getTag()) && (Integer) param.args[0] == View.VISIBLE) {
+                        param.args[0] = View.INVISIBLE;
                     }
                 }
             }
@@ -109,10 +109,8 @@ public class HideLockHook implements IXposedHookLoadPackage {
         if (!"ios8_hidden_lock".equals(v.getTag())) {
             v.setTag("ios8_hidden_lock");
         }
-        if (v.getVisibility() != View.GONE) v.setVisibility(View.GONE);
+        // Используем INVISIBLE вместо GONE, чтобы ConstraintLayout не сдвигал уведомления в левый верхний угол
+        if (v.getVisibility() == View.VISIBLE) v.setVisibility(View.INVISIBLE);
         if (v.getAlpha() != 0f) v.setAlpha(0f);
-        if (v.getScaleX() != 0f) v.setScaleX(0f);
-        if (v.getScaleY() != 0f) v.setScaleY(0f);
     }
 }
-
